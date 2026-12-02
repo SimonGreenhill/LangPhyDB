@@ -1,0 +1,266 @@
+title = "Language phylogenies with borrowing support the northern Fertile Crescent hypothesis of Indo-European origins"
+
+doi = "10.1098/rsos.261399"
+
+abstract = """
+The origins of the Indo-European language family have long been controversial, with two competing hypotheses-the Steppe and Anatolian hypotheses-vying for acceptance. A recent phylogenetic analysis of basic vocabulary data supported a hybrid hypothesis, in which Proto-Indo-European was spoken in the northern Fertile Crescent, after which the European branch migrated to the steppe. A shortcoming of that study was the failure to model borrowing events, despite studies suggesting that undetected borrowing could cause overestimation or underestimation of the root age. To test the effect of lexical borrowing on the estimated root age of Indo-European, we applied the recently developed contacTrees model, an augmented phylogenetic tree with horizontal edges, to the Indo-European Cognate Relationships (IE-CoR) database. Six datasets with different language samples and cognate data consistently suggested the root age is older than 7000 years before the present, which aligns with previous Bayesian phylogenetic studies. The contacTrees model does not detect any borrowing of basic vocabulary between early branches of Indo-European, with most contact edges occurring recently between closely related languages. Our results suggest that the estimated age of the Indo-European origin is robust to borrowing events and consistently support the earlier origin of Indo-European implied by the Anatolian and hybrid hypotheses.
+"""
+
+# authors in "Firstname Initial. Lastname" e.g. Simon J. Greenhill
+authors = ["Benedict King", "Takuya Takahashi", "Nico Neureiter", "Paul Widmer", "Russell D. Gray"]
+
+# parts of the world
+groups = ['Indo-European']
+
+# bibkey citation in sources.bib
+bibkey = "@King_2026b"
+
+# type of study
+type = ['phylogenetic', 'dating', 'methodological']
+framework = ['bayesian', 'network']
+# short description of the study, one line.
+description = "contacTrees (phylogeny with horizontal contact edges) dating of Indo-European on three 41-language IE-CoR subsets, with and without known loanwords"
+
+# data
+[data]
+
+    notes = "Three 41-language subsets of IE-CoR v1.0 (10 shared ancient languages + 31 modern; conservative, divergent and focal samples), each exported twice: loanwords as separate cognate sets (as in Heggarty et al. 2023) or collapsed into their source cognate sets. nsites from Table 2."
+
+    [data.focal_loansremoved]
+    ntaxa = 41
+    nchars = 170
+    nsites = 2489
+    datatype = 'lexical cognates'
+    source = '@Heggarty2023'
+    items = 'subset'
+    comment = 'Focal subset; loanwords as separate cognate sets'
+
+    [data.focal_loansincluded]
+    ntaxa = 41
+    nchars = 170
+    nsites = 2417
+    datatype = 'lexical cognates'
+    source = '@Heggarty2023'
+    items = 'subset'
+    comment = 'Focal subset; loanwords collapsed into source cognate sets'
+
+    [data.conservative_loansremoved]
+    ntaxa = 41
+    nchars = 170
+    nsites = 2277
+    datatype = 'lexical cognates'
+    source = '@Heggarty2023'
+    items = 'subset'
+    comment = 'Conservative subset; loanwords as separate cognate sets'
+
+    [data.conservative_loansincluded]
+    ntaxa = 41
+    nchars = 170
+    nsites = 2218
+    datatype = 'lexical cognates'
+    source = '@Heggarty2023'
+    items = 'subset'
+    comment = 'Conservative subset; loanwords collapsed into source cognate sets'
+
+    [data.divergent_loansremoved]
+    ntaxa = 41
+    nchars = 170
+    nsites = 2915
+    datatype = 'lexical cognates'
+    source = '@Heggarty2023'
+    items = 'subset'
+    comment = 'Divergent subset; loanwords as separate cognate sets'
+
+    [data.divergent_loansincluded]
+    ntaxa = 41
+    nchars = 170
+    nsites = 2755
+    datatype = 'lexical cognates'
+    source = '@Heggarty2023'
+    items = 'subset'
+    comment = 'Divergent subset; loanwords collapsed into source cognate sets'
+
+# published phylogenies
+[phylogenies]
+    notes = ""
+
+    [phylogenies.contactrees]
+    source = '@King_2026b'
+    comment = 'contacTrees MCC trees with contact edges and standard-model trees for each dataset (Zenodo 10.5281/zenodo.15441307)'
+
+    [phylogenies.heggarty]
+    source = '@Heggarty2023'
+    comment = 'IE-CoR tree used to measure root-to-tip divergence when sampling languages'
+
+
+# date calibrations
+[calibrations]
+
+    notes = "Ancient tip dates fixed to the centre of their range (values from the BEAST XMLs). Root age: exponential calibration (offset 4000, mean 1000 years BP); origin prior uniform with upper bound 10,000 BP."
+
+    [calibration.Hittite]
+    taxa = ['hitt1242']
+    age = "3450"
+    units = "bp"
+    description = "Fixed tip date"
+
+    [calibration.TocharianB]
+    taxa = ['tokh1243']
+    age = "1350"
+    units = "bp"
+    description = "Fixed tip date"
+
+    [calibration.AncientGreek]
+    taxa = ['anci1242']
+    age = "2400"
+    units = "bp"
+    description = "Fixed tip date"
+
+    [calibration.ClassicalArmenian]
+    taxa = ['clas1249']
+    age = "1550"
+    units = "bp"
+    description = "Fixed tip date"
+
+    [calibration.VedicEarly]
+    taxa = ['sans1269']
+    age = "3700"
+    units = "bp"
+    description = "Fixed tip date"
+
+    [calibration.AvestanYounger]
+    taxa = ['aves1237']
+    age = "2900"
+    units = "bp"
+    description = "Fixed tip date"
+
+    [calibration.OldChurchSlavonic]
+    taxa = ['chur1257']
+    age = "1000"
+    units = "bp"
+    description = "Fixed tip date"
+
+    [calibration.Gothic]
+    taxa = ['goth1244']
+    age = "1630"
+    units = "bp"
+    description = "Fixed tip date"
+
+    [calibration.Latin]
+    taxa = ['lati1261']
+    age = "2050"
+    units = "bp"
+    description = "Fixed tip date"
+
+    [calibration.OldIrish]
+    taxa = ['oldi1245']
+    age = "1250"
+    units = "bp"
+    description = "Fixed tip date"
+
+
+# analysis information
+[analysis]
+
+    notes = "BEAST 2.7.8, binary covarion (alpha ~ U(0,1), switch rate ~ Gamma(0.05, 10)), meanings binned into partitions by cognate-set count (bins of 5), frequencies fixed at 0.974/0.026; uncorrelated lognormal relaxed clock; birth-death skyline with sampled ancestors (3 sampling-rate epochs, rho ~ Beta(31, 469)). Adaptive MC3, 4 chains, 20M generations, sampled every 10,000; 2 replicates (3 for focal); ESS > 200."
+
+    [analysis.contactrees]
+    tool = 'beast2'
+    model = 'bdskyline+covarion+relaxed+sa+binned+contactrees'
+    details = "contacTrees with expected conversions = 1.0, borrowing probability per contact edge 0.03; all six datasets"
+    data = "data.focal_loansremoved;data.focal_loansincluded;data.conservative_loansremoved;data.conservative_loansincluded;data.divergent_loansremoved;data.divergent_loansincluded"
+
+    [analysis.contactrees_expconv]
+    tool = 'beast2'
+    model = 'bdskyline+covarion+relaxed+sa+binned+contactrees'
+    details = "Sensitivity to expected conversions prior (0.25, 0.5, 1.0, 2.0, 5.0): modal contact edges 5, 7, 9, 13, 20; mean root age stable at 8.41-8.28 kBP"
+    data = "data.focal_loansincluded"
+
+    [analysis.standard]
+    tool = 'beast2'
+    model = 'bdskyline+covarion+relaxed+sa+binned'
+    details = "Strictly bifurcating tree (no contact edges) for comparison; all six datasets"
+    data = "data.focal_loansremoved;data.focal_loansincluded;data.conservative_loansremoved;data.conservative_loansincluded;data.divergent_loansremoved;data.divergent_loansincluded"
+
+[inferredages]
+
+    notes = "Indo-European root ages; first value is the mean, bounds are 95% HPD."
+
+    [inferredage.focal_loansincluded_ct]
+    taxa = ['indo1319']
+    age = "hpd(8360, 7300, 9490)"
+    units = "bp"
+    details = "contacTrees, focal, loanwords included"
+
+    [inferredage.focal_loansremoved_ct]
+    taxa = ['indo1319']
+    age = "hpd(8210, 7040, 9390)"
+    units = "bp"
+    details = "contacTrees, focal, loanwords removed"
+
+    [inferredage.conservative_loansincluded_ct]
+    taxa = ['indo1319']
+    age = "hpd(8290, 6950, 9620)"
+    units = "bp"
+    details = "contacTrees, conservative, loanwords included"
+
+    [inferredage.conservative_loansremoved_ct]
+    taxa = ['indo1319']
+    age = "hpd(8340, 7070, 9670)"
+    units = "bp"
+    details = "contacTrees, conservative, loanwords removed"
+
+    [inferredage.divergent_loansincluded_ct]
+    taxa = ['indo1319']
+    age = "hpd(7580, 6310, 8830)"
+    units = "bp"
+    details = "contacTrees, divergent, loanwords included"
+
+    [inferredage.divergent_loansremoved_ct]
+    taxa = ['indo1319']
+    age = "hpd(7370, 6190, 8680)"
+    units = "bp"
+    details = "contacTrees, divergent, loanwords removed"
+
+    [inferredage.focal_loansincluded_std]
+    taxa = ['indo1319']
+    age = "hpd(8510, 7490, 9600)"
+    units = "bp"
+    details = "Standard tree, focal, loanwords included"
+
+    [inferredage.focal_loansremoved_std]
+    taxa = ['indo1319']
+    age = "hpd(8310, 7190, 9450)"
+    units = "bp"
+    details = "Standard tree, focal, loanwords removed"
+
+    [inferredage.conservative_loansincluded_std]
+    taxa = ['indo1319']
+    age = "hpd(8610, 7490, 9720)"
+    units = "bp"
+    details = "Standard tree, conservative, loanwords included"
+
+    [inferredage.conservative_loansremoved_std]
+    taxa = ['indo1319']
+    age = "hpd(8640, 7600, 9820)"
+    units = "bp"
+    details = "Standard tree, conservative, loanwords removed"
+
+    [inferredage.divergent_loansincluded_std]
+    taxa = ['indo1319']
+    age = "hpd(7770, 6460, 8990)"
+    units = "bp"
+    details = "Standard tree, divergent, loanwords included; upper bound printed as '.99' in the paper, read as 8.99"
+
+    [inferredage.divergent_loansremoved_std]
+    taxa = ['indo1319']
+    age = "hpd(7460, 6290, 8720)"
+    units = "bp"
+    details = "Standard tree, divergent, loanwords removed"
+
+
+[links]
+phlorest = { title = "Phlorest Dataset", link = "" }
+cldf = { title = "CLDF Dataset", link = "https://github.com/lexibank/iecor/" }
+dplace = { title = "D-PLACE Dataset", link = "" }
+links = ["https://doi.org/10.5281/zenodo.15441307"]
